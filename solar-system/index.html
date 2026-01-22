@@ -1,0 +1,95 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Solar System – A-Frame</title>
+
+  <!-- A-Frame CDN -->
+  <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+</head>
+
+<body>
+<a-scene background="color: black">
+
+  <!-- ASSETS -->
+  <a-assets>
+    <img id="sunTex" src="texture/2k_sun.jpg">
+    <img id="mercuryTex" src="texture/2k_mercury.jpg">
+    <img id="venusTex" src="texture/2k_venus_atmosphere.jpg">
+    <img id="earthTex" src="texture/2k_earth_daymap.jpg">
+    <img id="moonTex" src="texture/2k_moon.jpg">
+    <img id="marsTex" src="texture/2k_mars.jpg">
+    <img id="jupiterTex" src="texture/2k_jupiter.jpg">
+    <img id="saturnTex" src="texture/2k_saturn.jpg">
+    <img id="uranusTex" src="texture/2k_uranus.jpg">
+    <img id="neptuneTex" src="texture/2k_neptune.jpg">
+    <img id="galaxyTex" src="texture/2k_stars_milky_way.jpg">
+  </a-assets>
+
+
+  <!-- CAMERA -->
+  <a-entity position="0 5 18">
+    <a-camera></a-camera>
+  </a-entity>
+
+  <!-- LIGHT -->
+  <a-light type="point" intensity="2" position="0 0 0"></a-light>
+
+
+
+<!-- SUN -->
+<a-sphere
+  radius="2"
+  material="src: #sun; metalness: 0; roughness: 1"
+  position="0 0 0">
+</a-sphere>
+
+<a-entity rotation-animation="speed: 6">
+  <a-sphere radius="0.3" material="src: #mercury" position="4 0 0"></a-sphere>
+</a-entity>
+
+<a-entity rotation-animation="speed: 5">
+  <a-sphere radius="0.5" material="src: #venus" position="6 0 0"></a-sphere>
+</a-entity>
+
+<a-entity rotation-animation="speed: 4">
+  <a-sphere radius="0.5" material="src: #earth" position="8 0 0"></a-sphere>
+</a-entity>
+
+<a-entity rotation-animation="speed: 3.5">
+  <a-sphere radius="0.4" material="src: #mars" position="10 0 0"></a-sphere>
+</a-entity>
+
+<a-entity rotation-animation="speed: 2.5">
+  <a-sphere radius="1.2" material="src: #jupiter" position="13 0 0"></a-sphere>
+</a-entity>
+
+<a-entity rotation-animation="speed: 2">
+  <a-sphere radius="1" material="src: #saturn" position="16 0 0"></a-sphere>
+</a-entity>
+
+<a-entity rotation-animation="speed: 1.5">
+  <a-sphere radius="0.8" material="src: #uranus" position="19 0 0"></a-sphere>
+</a-entity>
+
+<a-entity rotation-animation="speed: 1">
+  <a-sphere radius="0.8" material="src: #neptune" position="22 0 0"></a-sphere>
+</a-entity>
+
+</a-scene>
+
+<!-- ORBIT SCRIPT -->
+<script>
+AFRAME.registerComponent('rotation-animation', {
+  schema: { speed: { type: 'number', default: 1 } },
+
+  tick: function (time, delta) {
+    this.el.object3D.rotation.y += delta / 1000 * this.data.speed;
+  }
+});
+</script>
+
+</body>
+</html>
